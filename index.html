@@ -1,0 +1,2054 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hard City RP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+:root {
+    --primary: #990205;
+    --primary-dark: #4F0202;
+    --primary-light: #b80307;
+    --dark-bg: #030202;
+    --dark-surface: #0a0505;
+    --dark-card: #0f0707;
+    --secondary: #b80307;
+    --secondary-light: #E9E9E9;
+    --text-white: #E9E9E9;
+    --text-muted: #ffffff;
+    --glass-bg: rgba(15, 7, 7, 0.65);
+    --glass-border: rgba(138, 136, 136, 0.25);
+    --glass-border-hover: rgba(138, 136, 136, 0.55);
+    --neon-glow: 0 0 20px rgba(153, 2, 5, 0.5), 0 0 40px rgba(153, 2, 5, 0.25);
+    --neon-glow-strong: 0 0 30px rgba(153, 2, 5, 0.7), 0 0 60px rgba(153, 2, 5, 0.4), 0 0 90px rgba(138, 136, 136, 0.3);
+    --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 22px;
+    --radius-xl: 28px;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--dark-bg);
+    color: var(--text-white);
+    overflow-x: hidden;
+    line-height: 1.7;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+#particleCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.7;
+}
+#loadingScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: var(--dark-bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+    pointer-events: all;
+}
+#loadingScreen.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+.loader-logo {
+    font-size: 3rem;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: var(--text-white);
+    text-shadow: var(--neon-glow-strong);
+    margin-bottom: 30px;
+    animation: loaderPulse 1.6s ease-in-out infinite;
+}
+.loader-logo span {
+    color: var(--secondary);
+}
+.loader-bar-wrap {
+    width: 220px;
+    height: 4px;
+    background: rgba(233, 233, 233, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+.loader-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary), var(--secondary), var(--primary));
+    border-radius: 10px;
+    animation: loaderBar 1.8s ease-in-out forwards;
+    box-shadow: 0 0 15px var(--primary);
+}
+@keyframes loaderPulse {
+    0%, 100% { opacity: 0.7; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.06); }
+}
+@keyframes loaderBar {
+    0% { width: 0%; }
+    40% { width: 60%; }
+    80% { width: 90%; }
+    100% { width: 100%; }
+}
+#navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    padding: 18px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: var(--transition-smooth);
+    background: transparent;
+}
+#navbar.scrolled {
+    background: rgba(3, 2, 2, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 12px 40px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+    border-bottom: 1px solid var(--glass-border);
+}
+.nav-logo {
+    font-size: 1.7rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--text-white);
+    text-decoration: none;
+    text-shadow: 0 0 20px rgba(153, 2, 5, 0.6);
+    transition: var(--transition-fast);
+    white-space: nowrap;
+}
+.nav-logo span {
+    color: var(--secondary);
+}
+.nav-logo:hover {
+    text-shadow: var(--neon-glow-strong);
+}
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
+}
+.nav-links a {
+    color: var(--text-white);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 10px 18px;
+    border-radius: 25px;
+    transition: var(--transition-smooth);
+    position: relative;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+.nav-links a:hover,
+.nav-links a.active {
+    background: rgba(153, 2, 5, 0.35);
+    color: #E9E9E9;
+    box-shadow: 0 0 20px rgba(153, 2, 5, 0.3);
+}
+.nav-discord-btn {
+    background: #5865F2 !important;
+    padding: 10px 22px !important;
+    border-radius: 25px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 0 18px rgba(88, 101, 242, 0.4) !important;
+    transition: var(--transition-smooth) !important;
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+}
+.nav-discord-btn:hover {
+    background: #4752c4 !important;
+    box-shadow: 0 0 30px rgba(88, 101, 242, 0.7) !important;
+    transform: translateY(-2px);
+}
+.mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: #E9E9E9;
+    font-size: 1.6rem;
+    cursor: pointer;
+    padding: 8px;
+    transition: var(--transition-fast);
+}
+.page-section {
+    display: none;
+    position: relative;
+    z-index: 1;
+    animation: fadeSlideIn 0.5s ease;
+}
+.page-section.active {
+    display: block;
+}
+@keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 30px 80px;
+    overflow: hidden;
+}
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(153, 2, 5, 0.2) 0%, transparent 70%),
+                radial-gradient(ellipse at 70% 30%, rgba(138, 136, 136, 0.15) 0%, transparent 60%),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080"><rect fill="%23030202"/><defs><filter id="noise"><feTurbulence baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/></filter></defs><rect width="100%25" height="100%25" filter="url(%23noise)" opacity="0.04"/></svg>') center/cover;
+    z-index: -1;
+}
+.hero-content {
+    max-width: 850px;
+    z-index: 2;
+}
+.hero-badge {
+    display: inline-block;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    padding: 8px 22px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--secondary-light);
+    margin-bottom: 25px;
+    backdrop-filter: blur(10px);
+    animation: fadeSlideIn 0.8s ease;
+}
+.hero h1 {
+    font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+    font-weight: 900;
+    letter-spacing: 1px;
+    line-height: 1.15;
+    margin-bottom: 20px;
+    text-shadow: 0 0 40px rgba(153, 2, 5, 0.5);
+    animation: fadeSlideIn 0.8s ease 0.1s both;
+}
+.hero h1 span {
+    color: var(--secondary);
+    text-shadow: 0 0 50px rgba(138, 136, 136, 0.6);
+}
+.hero p {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto 35px;
+    animation: fadeSlideIn 0.8s ease 0.2s both;
+}
+.hero-buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeSlideIn 0.8s ease 0.3s both;
+}
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 30px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: var(--transition-smooth);
+    letter-spacing: 0.5px;
+    font-family: 'Poppins', sans-serif;
+    white-space: nowrap;
+}
+.btn-primary {
+    background: var(--primary);
+    color: #E9E9E9;
+    box-shadow: var(--neon-glow);
+}
+.btn-primary:hover {
+    background: var(--primary-light);
+    box-shadow: var(--neon-glow-strong);
+    transform: translateY(-3px);
+}
+.btn-outline {
+    background: transparent;
+    color: #E9E9E9;
+    border: 2px solid var(--glass-border);
+}
+.btn-outline:hover {
+    border-color: var(--secondary);
+    box-shadow: 0 0 25px rgba(138, 136, 136, 0.35);
+    transform: translateY(-3px);
+    background: rgba(153, 2, 5, 0.15);
+}
+.btn-discord {
+    background: #5865F2;
+    color: #E9E9E9;
+    box-shadow: 0 0 20px rgba(88, 101, 242, 0.45);
+}
+.btn-discord:hover {
+    box-shadow: 0 0 35px rgba(88, 101, 242, 0.7);
+    transform: translateY(-3px);
+    background: #6b77f5;
+}
+.btn-sm {
+    padding: 10px 20px;
+    font-size: 0.85rem;
+}
+.stats-section {
+    padding: 40px 30px 70px;
+    position: relative;
+    z-index: 2;
+}
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+.stat-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: 30px 20px;
+    text-align: center;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+}
+.stat-card::after {
+    content: '';
+    position: absolute;
+    top: -40%;
+    left: -40%;
+    width: 180%;
+    height: 180%;
+    background: radial-gradient(circle, rgba(138, 136, 136, 0.08) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+}
+.stat-card:hover::after {
+    opacity: 1;
+}
+.stat-card:hover {
+    border-color: var(--glass-border-hover);
+    box-shadow: var(--card-shadow), 0 0 25px rgba(153, 2, 5, 0.2);
+    transform: translateY(-5px);
+}
+.stat-icon {
+    font-size: 2.2rem;
+    color: var(--secondary);
+    margin-bottom: 12px;
+    text-shadow: 0 0 20px rgba(138, 136, 136, 0.4);
+}
+.stat-number {
+    font-size: 2.8rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    background: linear-gradient(180deg, #E9E9E9 0%, #8A8888 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.stat-label {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+.features-section {
+    padding: 40px 30px 90px;
+    position: relative;
+    z-index: 2;
+}
+.section-title {
+    text-align: center;
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+.section-subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 50px;
+    font-size: 1rem;
+}
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+.feature-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: 35px 25px;
+    text-align: center;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: var(--transition-bounce);
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+}
+.feature-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, rgba(153, 2, 5, 0.1) 0%, transparent 50%, rgba(138, 136, 136, 0.05) 100%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+}
+.feature-card:hover::before {
+    opacity: 1;
+}
+.feature-card:hover {
+    border-color: var(--glass-border-hover);
+    box-shadow: var(--card-shadow), 0 0 35px rgba(153, 2, 5, 0.3);
+    transform: translateY(-8px) scale(1.02);
+}
+.feature-icon {
+    font-size: 2.8rem;
+    color: var(--secondary);
+    margin-bottom: 18px;
+    text-shadow: 0 0 25px rgba(138, 136, 136, 0.5);
+    transition: var(--transition-smooth);
+}
+.feature-card:hover .feature-icon {
+    text-shadow: 0 0 40px rgba(138, 136, 136, 0.8);
+    transform: scale(1.1);
+}
+.feature-card h3 {
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+.feature-card p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+.store-header {
+    padding: 140px 30px 50px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+.store-header h1 {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+.store-header h1 span {
+    color: var(--secondary);
+}
+.filter-bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 2;
+    padding: 0 20px;
+}
+.filter-btn {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: #E9E9E9;
+    padding: 10px 22px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    transition: var(--transition-smooth);
+    font-size: 0.9rem;
+    backdrop-filter: blur(8px);
+    letter-spacing: 0.5px;
+}
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--primary);
+    border-color: var(--primary-light);
+    box-shadow: var(--neon-glow);
+}
+.store-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 30px 80px;
+    position: relative;
+    z-index: 2;
+}
+.product-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: var(--transition-bounce);
+    cursor: pointer;
+    position: relative;
+}
+.product-card:hover {
+    border-color: var(--glass-border-hover);
+    box-shadow: var(--card-shadow), 0 0 35px rgba(153, 2, 5, 0.35);
+    transform: translateY(-6px);
+}
+.product-img {
+    height: 200px;
+    background: linear-gradient(135deg, var(--dark-surface) 0%, #1f0a0a 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    color: var(--secondary);
+    position: relative;
+    overflow: hidden;
+}
+.product-img::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: linear-gradient(transparent, var(--dark-card));
+}
+.product-img i {
+    text-shadow: 0 0 30px rgba(138, 136, 136, 0.5);
+    transition: var(--transition-smooth);
+}
+.product-card:hover .product-img i {
+    text-shadow: 0 0 50px rgba(138, 136, 136, 0.9);
+    transform: scale(1.1);
+}
+.product-info {
+    padding: 20px 22px 25px;
+}
+.product-info h3 {
+    font-weight: 700;
+    font-size: 1.15rem;
+    margin-bottom: 6px;
+}
+.product-price {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--secondary-light);
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+.product-buy {
+    width: 100%;
+    padding: 12px;
+    border-radius: 25px;
+    background: var(--primary);
+    color: #E9E9E9;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    transition: var(--transition-smooth);
+    letter-spacing: 0.5px;
+}
+.product-buy:hover {
+    background: var(--primary-light);
+    box-shadow: var(--neon-glow-strong);
+}
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition-smooth);
+    backdrop-filter: blur(4px);
+}
+.modal-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+.modal {
+    background: var(--dark-card);
+    border: 1px solid var(--glass-border-hover);
+    border-radius: var(--radius-xl);
+    padding: 35px 30px;
+    text-align: center;
+    max-width: 420px;
+    width: 90%;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), var(--neon-glow-strong);
+    animation: modalPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes modalPop {
+    from { transform: scale(0.85); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+.modal i {
+    font-size: 4rem;
+    color: #4ade80;
+    text-shadow: 0 0 30px rgba(74, 222, 128, 0.5);
+    margin-bottom: 15px;
+}
+.footer-logo img {
+  width: 160px;
+  height: auto;
+  display: block;
+}
+.modal h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+.modal p {
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+}
+.modal-close {
+    padding: 12px 30px;
+    border-radius: 25px;
+    background: var(--primary);
+    color: #E9E9E9;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: var(--transition-smooth);
+}
+.modal-close:hover {
+    background: var(--primary-light);
+    box-shadow: var(--neon-glow);
+}
+.rules-container {
+    display: flex;
+    gap: 30px;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 140px 30px 80px;
+    position: relative;
+    z-index: 2;
+    align-items: flex-start;
+}
+.rules-sidebar {
+    flex: 0 0 260px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: 20px 12px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    position: sticky;
+    top: 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-height: 70vh;
+    overflow-y: auto;
+}
+.rules-sidebar::-webkit-scrollbar { width: 4px; }
+.rules-sidebar::-webkit-scrollbar-thumb { background: var(--secondary); border-radius: 4px; }
+.rules-sidebar h4 {
+    text-align: center;
+    margin-bottom: 8px;
+    color: var(--secondary-light);
+    letter-spacing: 1px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    position: sticky;
+    top: 0;
+    background: var(--glass-bg);
+    padding: 8px 0;
+    backdrop-filter: blur(12px);
+    z-index: 1;
+    border-radius: 8px;
+}
+.sidebar-link {
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: var(--transition-fast);
+    font-weight: 500;
+    font-size: 0.82rem;
+    border: 1px solid transparent;
+    text-align: right;
+    white-space: nowrap;
+}
+.sidebar-link:hover,
+.sidebar-link.active {
+    background: rgba(153, 2, 5, 0.3);
+    color: #E9E9E9;
+    border-color: var(--glass-border-hover);
+    box-shadow: 0 0 15px rgba(153, 2, 5, 0.25);
+}
+.rules-content {
+    flex: 1;
+    min-width: 0;
+}
+.rules-section-title {
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid var(--glass-border);
+}
+.rules-section-title i {
+    color: var(--secondary);
+    text-shadow: 0 0 15px rgba(138, 136, 136, 0.4);
+}
+.rule-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    padding: 18px 20px;
+    margin-bottom: 10px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: var(--transition-smooth);
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+.rule-card:hover {
+    border-color: var(--glass-border-hover);
+    box-shadow: 0 0 20px rgba(153, 2, 5, 0.2);
+    transform: translateX(-3px);
+}
+.rule-icon {
+    font-size: 1.3rem;
+    color: var(--secondary);
+    flex-shrink: 0;
+    margin-top: 2px;
+    text-shadow: 0 0 10px rgba(138, 136, 136, 0.4);
+}
+.rule-text h4 {
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 3px;
+    color: #E9E9E9;
+}
+.rule-text p {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    line-height: 1.7;
+}
+.rule-card.important-rule { border-right: 3px solid #e74c3c; }
+.rule-card.warning-rule { border-right: 3px solid #f39c12; }
+.rule-subsection {
+    margin: 18px 0 10px;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--secondary-light);
+    padding-right: 10px;
+    border-right: 2px solid var(--secondary);
+}
+.nav-logo img {
+  width: 70px;
+  height: auto;
+  display: block;
+}
+footer {
+    position: relative;
+    z-index: 2;
+    background: rgba(3, 2, 2, 0.9);
+    border-top: 1px solid var(--glass-border);
+    padding: 40px 30px 30px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+}
+.footer-logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+.footer-logo span { color: var(--secondary); }
+.footer-links {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 15px 0;
+}
+.footer-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: var(--transition-fast);
+    font-size: 0.9rem;
+}
+.footer-links a:hover { color: var(--secondary-light); }
+.footer-social {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin: 15px 0;
+}
+.footer-social a {
+    color: var(--text-muted);
+    font-size: 1.3rem;
+    transition: var(--transition-smooth);
+}
+.footer-social a:hover {
+    color: var(--secondary-light);
+    text-shadow: 0 0 15px rgba(138, 136, 136, 0.5);
+    transform: translateY(-3px);
+}
+.footer-copy {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    margin-top: 15px;
+}
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+@media (max-width: 900px) {
+    #navbar { padding: 14px 20px; }
+    #navbar.scrolled { padding: 10px 20px; }
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 75%;
+        max-width: 320px;
+        height: 100vh;
+        background: rgba(3, 2, 2, 0.97);
+        backdrop-filter: blur(25px);
+        flex-direction: column;
+        padding: 80px 30px 30px;
+        gap: 8px;
+        transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: -10px 0 40px rgba(0, 0, 0, 0.6);
+        z-index: 999;
+    }
+    .nav-links.open { right: 0; }
+    .nav-links a {
+        display: block;
+        text-align: center;
+        padding: 14px 18px;
+        font-size: 1rem;
+    }
+    .mobile-menu-btn { display: block; z-index: 1001; }
+    .stats-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 0 10px; }
+    .stat-card { padding: 20px 10px; }
+    .stat-number { font-size: 2rem; }
+    .rules-container { flex-direction: column; padding-top: 120px; }
+    .rules-sidebar {
+        flex: 0 0 auto;
+        position: static;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+        padding: 14px 10px;
+        max-height: none;
+        overflow-y: visible;
+    }
+    .sidebar-link { padding: 8px 12px; font-size: 0.75rem; white-space: normal; text-align: center; }
+    .rules-sidebar h4 { width: 100%; text-align: center; }
+    .hero { padding: 100px 20px 60px; }
+    .store-header { padding-top: 120px; }
+    .features-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 550px) {
+    .features-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .stat-number { font-size: 1.6rem; }
+    .stat-label { font-size: 0.7rem; }
+    .hero h1 { font-size: 2rem; }
+    .btn { padding: 12px 20px; font-size: 0.85rem; }
+    .rules-sidebar { flex-direction: row; flex-wrap: wrap; gap: 4px; padding: 10px 6px; }
+    .sidebar-link { padding: 6px 8px; font-size: 0.7rem; }
+}
+    </style>
+</head>
+<body>
+
+    <div id="loadingScreen">
+        <div class="loader-logo">Hard<span>City</span></div>
+        <div class="loader-bar-wrap">
+            <div class="loader-bar"></div>
+        </div>
+    </div>
+
+    <canvas id="particleCanvas"></canvas>
+
+    <nav id="navbar">
+        <a href="#" class="nav-logo" data-page="home">
+  <img src="https://i.postimg.cc/52QYqb0G/Chat-GPT-Image-15-mayw-2026-03-46-49-m.png" alt="HC Logo">
+</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#" data-page="home" class="active">الرئيسية</a></li>
+            <li><a href="#" data-page="store">المتجر</a></li>
+            <li><a href="#" data-page="rules">قوانين المدينة</a></li>
+            <li><a href="https://discord.gg/ZM6y8ZAakF" target="_blank" class="nav-discord-btn">
+                    <i class="fab fa-discord"></i> ديسكورد
+            </a></li>
+        </ul>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+
+    <!-- ==================== Home Page ==================== -->
+    <section class="page-section active" id="page-home">
+        <div class="hero">
+            <div class="hero-content">
+                <div class="hero-badge">✦ FiveM Server ✦</div>
+                <h1>Welcome To <span>Hard City</span></h1>
+                <p>أفضل سيرفر FiveM في الشرق الأوسط. اقتصاد متطور، وظائف واقعية، سيارات مخصصة، ونظام عصابات فريد. انضم إلى آلاف اللاعبين وابدأ قصتك الآن.</p>
+                <div class="hero-buttons">
+                    <a href="https://discord.gg/ZM6y8ZAakF" target="_blank" class="btn btn-discord">
+                        <i class="fab fa-discord"></i> ادخل الديسكورد
+                    </a>
+                    <a href="#" class="btn btn-outline" data-page="store">
+                        <i class="fas fa-shopping-cart"></i> تصفح المنتجات
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-card reveal">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-number" data-target="7">0</div>
+                    <div class="stat-label">لاعب مسجل</div>
+                </div>
+                <div class="stat-card reveal">
+                    <div class="stat-icon"><i class="fas fa-briefcase"></i></div>
+                    <div class="stat-number" data-target="0">0</div>
+                    <div class="stat-label">وظيفة</div>
+                </div>
+                <div class="stat-card reveal">
+                    <div class="stat-icon"><i class="fas fa-skull"></i></div>
+                    <div class="stat-number" data-target="0">0</div>
+                    <div class="stat-label">عصابة</div>
+                </div>
+            </div>
+        </div>
+        <div class="features-section">
+            <h2 class="section-title reveal">مميزات السيرفر</h2>
+            <p class="section-subtitle reveal">كل ما تحتاجه لتجربة FiveM استثنائية</p>
+            <div class="features-grid">
+                <div class="feature-card reveal">
+                    <div class="feature-icon"><i class="fas fa-coins"></i></div>
+                    <h3>نظام اقتصادي متكامل</h3>
+                    <p>اقتصاد ديناميكي مع بنوك، شركات، أسهم، وتداول عقاري داخل المدينة.</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon"><i class="fas fa-hard-hat"></i></div>
+                    <h3>وظائف واقعية</h3>
+                    <p>شرطي، طبيب، ميكانيكي، محامي، سائق تاكسي، عامل منجم، صياد والمزيد.</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon"><i class="fas fa-car"></i></div>
+                    <h3>سيارات مخصصة</h3>
+                    <p>أكثر من 500 سيارة معدلة بتصاميم فريدة ونظام تيوننغ كامل.</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon"><i class="fas fa-code"></i></div>
+                    <h3>سكريبتات حصرية</h3>
+                    <p>سكريبتات مطورة خصيصاً لـ هارد سيتي لا تجدها في أي سيرفر آخر.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== Store Page ==================== -->
+    <section class="page-section" id="page-store">
+        <div class="store-header">
+            <h1>متجر <span>Hard City</span></h1>
+            <p style="color:var(--text-muted);margin-top:8px;">احصل على أفضل الباقات والعناصر الحصرية</p>
+        </div>
+        <div class="filter-bar reveal">
+            <button class="filter-btn active" data-filter="all">الكل</button>
+            <button class="filter-btn" data-filter="vip">أولوية</button>
+            <button class="filter-btn" data-filter="car">سيارات</button>
+            <button class="filter-btn" data-filter="gang">عصابات</button>
+            <button class="filter-btn" data-filter="projects">مشاريع</button>
+        </div>
+        <div class="store-grid" id="storeGrid">
+            <div class="product-card reveal" data-category="vip">
+                <div class="product-img">
+                    <img src="https://i.postimg.cc/m2GfLG17/Copie-de-Copie-de-The-bold-city-(8)-Copy.png" alt="VIP Bronze" style="width:100%;height:100%;object-fit:cover;">
+                </div>
+                <div class="product-info">
+                    <h3>أولوية مستوى ثالث</h3>
+                    <div class="product-price">$10</div>
+                    <button class="product-buy" data-product="3" data-price="$10" onclick="window.open('https://discord.gg/ZM6y8ZAakF', '_blank')">
+                        <i class="fas fa-shopping-cart"></i> شراء الآن
+                    </button>
+                </div>
+            </div>
+            <div class="product-card reveal" data-category="vip">
+                <div class="product-img">
+                    <img src="https://i.postimg.cc/m2GfLG17/Copie-de-Copie-de-The-bold-city-(8)-Copy.png" alt="VIP Silver" style="width:100%;height:100%;object-fit:cover;">
+                </div>
+                <div class="product-info">
+                    <h3>أولوية مستوى ثاني</h3>
+                    <div class="product-price">$25</div>
+                    <button class="product-buy" data-product="2" data-price="$25" onclick="window.open('https://discord.gg/ZM6y8ZAakF', '_blank')">
+                        <i class="fas fa-shopping-cart"></i> شراء الآن
+                    </button>
+                </div>
+            </div>
+            <div class="product-card reveal" data-category="vip">
+                <div class="product-img">
+                    <img src="https://i.postimg.cc/m2GfLG17/Copie-de-Copie-de-The-bold-city-(8)-Copy.png" alt="VIP Gold" style="width:100%;height:100%;object-fit:cover;">
+                </div>
+                <div class="product-info">
+                    <h3>أولوية مستوى أول</h3>
+                    <div class="product-price">$50</div>
+                    <button class="product-buy" data-product="1" data-price="$50" onclick="window.open('https://discord.gg/ZM6y8ZAakF', '_blank')">
+                        <i class="fas fa-shopping-cart"></i> شراء الآن
+                    </button>
+                </div>
+            </div>
+            <div class="product-card reveal" data-category="car">
+                <div class="product-img">
+                    <img src="https://i.postimg.cc/W3JCV925/Copie-de-Copie-de-The-bold-city-(7)-Copy.png" alt="Custom Car" style="width:100%;height:100%;object-fit:cover;">
+                </div>
+                <div class="product-info">
+                    <h3>Custom Car</h3>
+                    <div class="product-price">$35</div>
+                    <button class="product-buy" data-product="Custom Car" data-price="$35" onclick="window.open('https://discord.gg/ZM6y8ZAakF', '_blank')">
+                        <i class="fas fa-shopping-cart"></i> شراء الآن
+                    </button>
+                </div>
+            </div>
+            <div class="product-card reveal" data-category="car">
+                <div class="product-img">
+                    <img src="https://i.postimg.cc/RZR4T0dK/a68859-22f2d0-4.webp" alt="Nissan Gtr" style="width:100%;height:100%;object-fit:cover;">
+                </div>
+                <div class="product-info">
+                    <h3>Nissan Gtr</h3>
+                    <div class="product-price">$15</div>
+                    <button class="product-buy" data-product="Nissan Gtr" data-price="$15" onclick="window.open('https://discord.gg/ZM6y8ZAakF', '_blank')">
+                        <i class="fas fa-shopping-cart"></i> شراء الآن
+                    </button>
+                </div>
+            </div>
+            <div class="product-card reveal" data-category="gang">
+                <div class="product-img">
+                    <img src="https://i.postimg.cc/g2k7jcY1/Copie-de-Copie-de-The-bold-city-(9).png" alt="Gang Package" style="width:100%;height:100%;object-fit:cover;">
+                </div>
+                <div class="product-info">
+                    <h3>Gang Package</h3>
+                    <div class="product-price">$45</div>
+                    <button class="product-buy" data-product="Gang Package" data-price="$45" onclick="window.open('https://discord.gg/ZM6y8ZAakF', '_blank')">
+                        <i class="fas fa-shopping-cart"></i> شراء الآن
+                    </button>
+                </div>
+            </div>
+            <div class="product-card reveal" data-category="projects">
+                <div class="product-img">
+                    <img src="https://i.postimg.cc/fbVg7H0T/Copie-de-Copie-de-The-bold-city-(10).png" alt="Projects" style="width:100%;height:100%;object-fit:cover;">
+                </div>
+                <div class="product-info">
+                    <h3>مطعم</h3>
+                    <div class="product-price">$25</div>
+                    <button class="product-buy" data-product="Projects" data-price="$25" onclick="window.open('https://discord.gg/ZM6y8ZAakF', '_blank')">
+                        <i class="fas fa-shopping-cart"></i> شراء الآن
+                    </button>
+                </div>
+            </div>
+            <div class="product-card reveal" data-category="projects">
+                <div class="product-img">
+                    <img src="https://i.postimg.cc/Xqk2Nmty/Copie-de-Copie-de-The-bold-city-(11).png" alt="Project" style="width:100%;height:100%;object-fit:cover;">
+                </div>
+                <div class="product-info">
+                    <h3>ورشة</h3>
+                    <div class="product-price">$25</div>
+                    <button class="product-buy" data-product="Project" data-price="$25" onclick="window.open('https://discord.gg/ZM6y8ZAakF', '_blank')">
+                        <i class="fas fa-shopping-cart"></i> شراء الآن
+                    </button>
+                </div>
+            </div>
+            <div class="product-card reveal" data-category="vip">
+                <div class="product-img">
+                    <img src="https://i.postimg.cc/7YXBFv3w/Copie-de-Copie-de-The-bold-city-(6)-Copy.png" alt="Proje" style="width:100%;height:100%;object-fit:cover;">
+                </div>
+                <div class="product-info">
+                    <h3>كاركتر اضافي</h3>
+                    <div class="product-price">$5</div>
+                    <button class="product-buy" data-product="Proje" data-price="$5" onclick="window.open('https://discord.gg/ZM6y8ZAakF', '_blank')">
+                        <i class="fas fa-shopping-cart"></i> شراء الآن
+                    </button>
+                </div>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- ==================== Rules Page ==================== -->
+    <section class="page-section" id="page-rules">
+        <div class="rules-container">
+            <!-- Sidebar -->
+            <div class="rules-sidebar reveal" id="rulesSidebar">
+                <h4><i class="fas fa-gavel"></i> قوانين المدينة</h4>
+                <a class="sidebar-link active" data-section="core"><i class="fas fa-shield"></i> القوانين الأساسية</a>
+                <a class="sidebar-link" data-section="general"><i class="fas fa-list-check"></i> قوانين عامة</a>
+                <a class="sidebar-link" data-section="traffic"><i class="fas fa-car-on"></i> القوانين المرورية</a>
+                <a class="sidebar-link" data-section="conflict"><i class="fas fa-people-arrows"></i> العداوات والاشتباكات</a>
+                <a class="sidebar-link" data-section="punishment"><i class="fas fa-triangle-exclamation"></i> نظام المخالفات</a>
+                <a class="sidebar-link" data-section="safezones"><i class="fas fa-check"></i> المناطق الآمنة</a>
+                <a class="sidebar-link" data-section="content"><i class="fas fa-film"></i> قوانين المحتوى</a>
+                <a class="sidebar-link" data-section="store-rules"><i class="fas fa-store"></i> قوانين المتجر</a>
+                <a class="sidebar-link" data-section="tickets"><i class="fas fa-ticket"></i> قوانين التذاكر</a>
+                <a class="sidebar-link" data-section="justice"><i class="fas fa-gavel"></i> وزارة العدل</a>
+                <a class="sidebar-link" data-section="police"><i class="fas fa-shield"></i> قوانين الشرطة</a>
+                <a class="sidebar-link" data-section="crime"><i class="fas fa-mask"></i> قوانين الإجرام</a>
+                <a class="sidebar-link" data-section="gangs"><i class="fas fa-flag"></i> قوانين العصابات</a>
+            </div>
+            <!-- Content -->
+            <div class="rules-content" id="rulesContent">
+
+                <!-- القوانين الأساسية -->
+                <div class="rules-section" id="section-core">
+                    <div class="rules-section-title"><i class="fas fa-shield"></i> القوانين الأساسية</div>
+                    <div class="rule-card important-rule reveal">
+                        <div class="rule-icon"><i class="fas fa-heart-pulse"></i></div>
+                        <div class="rule-text">
+                            <h4>NVL | الخوف على الحياة</h4>
+                            <p>يُعتبر الخوف على الحياة أمرًا أساسيًا، حيث يجب تجنب التعرض للخطر الشديد، مثل التهديد بالأسلحة أو الأذى البالغ من وسائل أخرى.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card important-rule reveal">
+                        <div class="rule-icon"><i class="fas fa-globe"></i></div>
+                        <div class="rule-text">
+                            <h4>MetaGaming | الميتا جيمنج</h4>
+                            <p>أي معلومة تحصل عليها من خارج اللعبة، مثل البث أو الديسكورد أو مقاطع اليوتيوب، تُعتبر مخالفة.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card important-rule reveal">
+                        <div class="rule-icon"><i class="fas fa-scale-balanced"></i></div>
+                        <div class="rule-text">
+                            <h4>NWL | قانون تقدير الحياة</h4>
+                            <p>يجب الحفاظ على حياتك وحياة الآخرين دون التهور أو استخدام العنف بشكل غير مبرر. يجب التعامل بحذر مع الوضعيات التي تشكل خطرًا على الآخرين.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card important-rule reveal">
+                        <div class="rule-icon"><i class="fas fa-rotate-left"></i></div>
+                        <div class="rule-text">
+                            <h4>NLR | قانون الحياة الجديدة</h4>
+                            <p>في حالة الاغماء الكامل، لا يمكنك الكلام أو التحرك، وعندما تُنعش يمكنك تذكر الأحداث. وإذا تم احتراق جثتك، فلن تستطيع تذكر أي شيء حدث لك.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card important-rule reveal">
+                        <div class="rule-icon"><i class="fas fa-skull-crossbones"></i></div>
+                        <div class="rule-text">
+                            <h4>RDM | القتل العشوائي</h4>
+                            <p>يُمنع قتل الأشخاص دون وجود سبب مبرر أو تهديد واضح. يُعتبر القتل العشوائي مخالفًا لسياسة السيرفر ويُعاقب عليه وفقًا للنظام العام المعتمد.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card important-rule reveal">
+                        <div class="rule-icon"><i class="fas fa-hand-fist"></i></div>
+                        <div class="rule-text">
+                            <h4>PowerGaming | الباور جيمنج</h4>
+                            <p>يُمنع استخدام وسائل غير موجودة في اللعبة للحصول على ميزة أو للتصرف بطريقة غير واقعية أو غير متوافقة مع سياق اللعبة.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- قوانين عامة -->
+                <div class="rules-section" id="section-general" style="display:none;">
+                    <div class="rules-section-title"><i class="fas fa-list-check"></i> قوانين عامة</div>
+                    <div class="rule-subsection"><i class="fas fa-caret-left"></i> الأسماء والشخصيات</div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-id-card"></i></div>
+                        <div class="rule-text">
+                            <h4>الأسماء والشخصيات</h4>
+                            <p>يُمنع استخدام أسماء باللغة الإنجليزية أو اسماء شخصيات معروفة. لك الحق في ان تكون لك شخصية اجرامية و الاخرى شخصية حكومية.</p>
+                        </div>
+                    </div>
+                    <div class="rule-subsection"><i class="fas fa-caret-left"></i> المحتوى الخارجي</div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-tv"></i></div>
+                        <div class="rule-text">
+                            <h4>المحتوى الخارجي</h4>
+                            <p>يُمنع مشاهدة البثوث أو التواصل خارج اللعبة. يُمنع الوجود في الديسكورد أو أي وسائط تواصل خارجية لجميع اللاعبين.</p>
+                        </div>
+                    </div>
+                    <div class="rule-subsection"><i class="fas fa-caret-left"></i> السلوك داخل اللعبة</div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-robot"></i></div>
+                        <div class="rule-text">
+                            <h4>السلوك داخل اللعبة</h4>
+                            <p>يُمنع الاعتداء على البوتات بأي شكل من الأشكال. يُمنع طلب التعويض في حال فقدان ممتلكاتك بسبب التحلل أو النقل إلى المستشفى.</p>
+                        </div>
+                    </div>
+                    <div class="rule-subsection"><i class="fas fa-caret-left"></i> التفاعل الداخلي</div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-comments"></i></div>
+                        <div class="rule-text">
+                            <h4>التفاعل الداخلي</h4>
+                            <p>يُحظر الكتابة خارج سياق اللعبة في تطبيقات التواصل. يُمنع الدخول في سناريوات مع لاعبين ليس لك معهم معرفة لفترة أقل من أسبوع. يمنع اعطاء اي حساب من حساباتك الشخصية مع اي شخص كان واستخدامها للدخول الى السيرفر، في المخالفة سوف يتم محاسبتكم جميعا.</p>
+                        </div>
+                    </div>
+                    <div class="rule-subsection"><i class="fas fa-caret-left"></i> السلوك واللغة</div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-language"></i></div>
+                        <div class="rule-text">
+                            <h4>السلوك واللغة</h4>
+                            <p>ممنوع استخدام كلمات مسيئة أو التحدث عن الأديان أو السياسة أو أي تمييز عنصري. في حال المخالفة سوف يتم محاسبتك بدون أي تنبيه مسبق. يُمنع استخدام كلمات غير واضحة أو تشفير الكلام.</p>
+                        </div>
+                    </div>
+                    <div class="rule-subsection"><i class="fas fa-caret-left"></i> الاحتيال والاستدراج</div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-spider"></i></div>
+                        <div class="rule-text">
+                            <h4>الاحتيال والاستدراج</h4>
+                            <p>يُمنع استغلال الخدمات المتاحة لأغراض خاطئة كالخطف أو القتل.</p>
+                        </div>
+                    </div>
+                    <div class="rule-subsection"><i class="fas fa-caret-left"></i> التعامل المالي</div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-money-bill-transfer"></i></div>
+                        <div class="rule-text">
+                            <h4>التعامل المالي</h4>
+                            <p>يُمنع تحويل أموال بين اللاعبين بمبالغ كبيرة (20 الف فما فوق) دون معرفة مسبقة.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- القوانين المرورية -->
+                <div class="rules-section" id="section-traffic" style="display:none;">
+                    <div class="rules-section-title"><i class="fas fa-car-on"></i> القوانين المرورية</div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-gauge-high"></i></div>
+                        <div class="rule-text">
+                            <h4>القيادة الواقعية</h4>
+                            <p>يُمنع القيادة بطرق غير واقعية أو استخدام حركات غير معقولة.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- العداوات والاشتباكات -->
+                <div class="rules-section" id="section-conflict" style="display:none;">
+                    <div class="rules-section-title"><i class="fas fa-people-arrows"></i> العداوات والاشتباكات</div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-fire"></i></div>
+                        <div class="rule-text">
+                            <h4>تأجيج الصراعات</h4>
+                            <p>يُمنع تأجيج الصراعات البسيطة ويُشجع التوجه لمركز الشرطة لحل النزاعات.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-ban"></i></div>
+                        <div class="rule-text">
+                            <h4>قتل الأشخاص أثناء تنفيذ الأوامر</h4>
+                            <p>ممنوع منعاً باتاً قتل الأشخاص في حال كانوا ينفذون الأوامر او بحجة النسيان.</p>
+                        </div>
+                    </div>
+                    <div class="rule-subsection"><i class="fas fa-caret-left"></i> الرقابة والتفتيش</div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-people-carry-box"></i></div>
+                        <div class="rule-text">
+                            <h4>الرقابة والتفتيش</h4>
+                            <p>يمنع ان تحمل شخصين في نفس الوقت (حمل + سحب). يحق للإدارة محاسبة اللاعبين على أخطائهم حتى لو لم تكن ضمن القوانين الرسمية.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- نظام المخالفات -->
+                <div class="rules-section" id="section-punishment" style="display:none;">
+                    <div class="rules-section-title"><i class="fas fa-triangle-exclamation"></i> نظام المخالفات</div>
+                    <div class="rule-card warning-rule reveal">
+                        <div class="rule-icon"><i class="fas fa-triangle-exclamation"></i></div>
+                        <div class="rule-text"><h4>Warn #1</h4><p>تحذير شفوي</p></div>
+                    </div>
+                    <div class="rule-card warning-rule reveal">
+                        <div class="rule-icon"><i class="fas fa-triangle-exclamation"></i></div>
+                        <div class="rule-text"><h4>Warn #2</h4><p>TimeOut 12 Hours</p></div>
+                    </div>
+                    <div class="rule-card warning-rule reveal">
+                        <div class="rule-icon"><i class="fas fa-triangle-exclamation"></i></div>
+                        <div class="rule-text"><h4>Warn #3</h4><p>TimeOut 24 Hours</p></div>
+                    </div>
+                    <div class="rule-card warning-rule reveal">
+                        <div class="rule-icon"><i class="fas fa-triangle-exclamation"></i></div>
+                        <div class="rule-text"><h4>Warn #4</h4><p>TimeOut 48 Hours</p></div>
+                    </div>
+                    <div class="rule-card warning-rule reveal">
+                        <div class="rule-icon"><i class="fas fa-triangle-exclamation"></i></div>
+                        <div class="rule-text"><h4>Warn #5</h4><p>TimeOut 1 Week</p></div>
+                    </div>
+                    <div class="rule-card warning-rule reveal">
+                        <div class="rule-icon"><i class="fas fa-triangle-exclamation"></i></div>
+                        <div class="rule-text"><h4>Warn #6</h4><p>TimeOut 2 Weeks</p></div>
+                    </div>
+                    <div class="rule-card warning-rule reveal">
+                        <div class="rule-icon"><i class="fas fa-triangle-exclamation"></i></div>
+                        <div class="rule-text"><h4>Warn #7</h4><p>TimeOut 1 Month</p></div>
+                    </div>
+                    <div class="rule-card warning-rule reveal">
+                        <div class="rule-icon"><i class="fas fa-triangle-exclamation"></i></div>
+                        <div class="rule-text"><h4>Warn #8</h4><p>TimeOut 3 Months or Permanent Ban</p></div>
+                    </div>
+                </div>
+
+                <!-- المناطق الآمنة -->
+                <div class="rules-section" id="section-safezones" style="display:none;">
+                    <div class="rules-section-title"><i class="fas fa-check"></i> المناطق الآمنة</div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-location-dot"></i></div>
+                        <div class="rule-text">
+                            <h4>المناطق الآمنة</h4>
+                            <p>منطقة إعادة التدوير | الشقق الحكومية كافة | الصيدليات | جميع مراكز الشرطة | جميع المستشفيات | البرلمان (مكان الوظائف والوثائق) | معارض السيارات والمواقف الخاصة بها | الورشات الخاصة بتصليح السيارات | الحديقة العامة | المطاعم والكافيهات | المحكمة</p>
+                        </div>
+                    </div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-circle-info"></i></div>
+                        <div class="rule-text">
+                            <h4>ملاحظة مهمة</h4>
+                            <p>جميع المناطق المذكورة مواقفها تعتبر آمنة أيضاً. في حال كنت تطارد او هددت شخص وهرب لأحد المناطق الآمنة يحق لك استكمال تهديده او خطفه بجميع المناطق الآمنة بإستثناء مراكز الشرطة والمستشفيات والمحكمة.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- قوانين المحتوى -->
+                <div class="rules-section" id="section-content" style="display:none;">
+                    <div class="rules-section-title"><i class="fas fa-film"></i> قوانين المحتوى</div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-feather"></i></div>
+                        <div class="rule-text">
+                            <h4>مقدمة</h4>
+                            <p>يتم إصدار قوانين وتعليمات خاصة لهذا المجال الراقي للحد من التصرفات غير اللائقة والسلوكات الطائشة، حفاظاً وتحفظاً على ديننا وأخلاقنا. يهدف سيرفر Hard City على بناء مجتمع يبدع فيه صناع المحتوى، حيث نهتم وندعم كل صانع محتوى.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-hand-peace"></i></div>
+                        <div class="rule-text">
+                            <h4>ضوابط المحتوى</h4>
+                            <p>الحفاظ على الذوق والجو العام. عدم القيام بتصرفات خادشة للحياء. الفصل بين التمثيل داخل السيرفر وبين الأمور الشخصية. عدم التطرق لأمور سياسية او دينية. عدم التطرق لأمور تخص الإدارة. عدم التدخين بأي شكل من الأشكال.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- قوانين المتجر -->
+                <div class="rules-section" id="section-store-rules" style="display:none;">
+                    <div class="rules-section-title"><i class="fas fa-store"></i> قوانين المتجر</div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-file-contract"></i></div>
+                        <div class="rule-text">
+                            <h4>الشروط والأحكام</h4>
+                            <p>يُعتبر دفعك المبلغ عبر أي وسيلة دفع موافقة منك على كافة شروط وأحكام المتجر. تطبق هذه الشروط والأحكام على استخدامك لقائمة المتجر في السيرفر للحياة الواقعية. نحتفظ بالحق في تغيير الشروط والأحكام بين الحين والآخر، ونشجعك على الاطلاع عليها بانتظام.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-cart-shopping"></i></div>
+                        <div class="rule-text">
+                            <h4>المشتريات داخل السيرفر</h4>
+                            <p>يجب أن تتم جميع المشتريات داخل سيرفر Hard City فقط، دون استثناء.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-receipt"></i></div>
+                        <div class="rule-text">
+                            <h4>عملية الشراء</h4>
+                            <p>عند شراء أي منتج من موقعنا الإلكتروني أو صفحات الديسكورد، ستتم عملية الشراء وإصدار فاتورة بقيمة الشراء.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-rotate-right"></i></div>
+                        <div class="rule-text">
+                            <h4>سياسة الاسترجاع</h4>
+                            <p>نحن غير ملزمون بإعادة المبلغ بعد 24 ساعة من اكتمال الشراء وتسليم المنتج، ما لم يكن هناك خلل واضح لا يمكن حله برمجيًا أو بأي حلول أخرى.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-credit-card"></i></div>
+                        <div class="rule-text">
+                            <h4>الدفع والتسليم</h4>
+                            <p>لا يتم تسليم أي منتج قبل سداد الفاتورة الصادرة من حساب المشتري. بالنسبة للتحويلات البنكية، يعتبر الدفع موافقة منك على سياسات واتفاقات المتجر.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-box-open"></i></div>
+                        <div class="rule-text">
+                            <h4>فقدان المنتج</h4>
+                            <p>في حال فقدان المنتج داخل المدينة، لا يجوز لك المطالبة بالتعويض أو استرداد المبلغ، إلا إذا كان الفقدان ناتجًا عن خلل برمجي.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-video"></i></div>
+                        <div class="rule-text">
+                            <h4>الفيديوهات كدليل</h4>
+                            <p>لا يمكنك المطالبة بأي شيء في حالة عدم وجود فيديو يوضح الصورة.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-pen-to-square"></i></div>
+                        <div class="rule-text">
+                            <h4>تعديل المنتجات</h4>
+                            <p>لا يحق لك المطالبة بأي استرداد أو تعويض في حال تعديل المنتج لخدمة مصلحة اللاعبين الآخرين أو السيرفر.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-clock"></i></div>
+                        <div class="rule-text">
+                            <h4>مدة التسليم</h4>
+                            <p>مدة تسليم المنتج بعد الشراء لا تتجاوز 24 ساعة. يحق لنا عدم تسليم المنتج إلا بعد استلام المبلغ كاملاً.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-xmark-circle"></i></div>
+                        <div class="rule-text">
+                            <h4>الإلغاء في حالة مخالفة القوانين</h4>
+                            <p>في حال مخالفة قوانين أثناء الشراء، لا يمكنك المطالبة بالتعويض.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-building"></i></div>
+                        <div class="rule-text">
+                            <h4>استئجار المشاريع والتجديدات الشهرية</h4>
+                            <p>عند استئجار مشروع خاص وإضافات للمطعم، يتم تجديد اشتراك المشروع والتجديدات شهرياً. يتم بدء المشروع وتسليمه بعد استلام المبلغ بالكامل وخلال مدة محددة مسبقًا.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-hand-holding"></i></div>
+                        <div class="rule-text">
+                            <h4>حظر بيع المنتج داخل السيرفر</h4>
+                            <p>لا يحق لك بيع أو تسليم المنتج لأي شخص آخر، ويحق لنا سحب المنتج دون استرداد في حال المخالفة.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-car"></i></div>
+                        <div class="rule-text">
+                            <h4>عدم استرجاع المركبات</h4>
+                            <p>بعد الشراء، لا يمكنك استبدال أو استرجاع المركبة.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- قوانين التذاكر -->
+                <div class="rules-section" id="section-tickets" style="display:none;">
+                    <div class="rules-section-title"><i class="fas fa-ticket"></i> قوانين التذاكر</div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-at"></i></div>
+                        <div class="rule-text">
+                            <h4>المنشن العشوائي</h4>
+                            <p>المنشن بشكل عشوائي يؤدي إلى إغلاق التذكرة وتصل إلى العقوبة.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-clipboard-check"></i></div>
+                        <div class="rule-text">
+                            <h4>الشكاوي والتعويضات</h4>
+                            <p>ترفض الشكاوي والتعويضات في حالة عدم توفر دليل صحيح.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-clock-rotate-left"></i></div>
+                        <div class="rule-text">
+                            <h4>إغلاق التذاكر</h4>
+                            <p>تغلق التذاكر في حالة عدم الاستجابة بشكل تلقائي.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- وزارة العدل -->
+                <div class="rules-section" id="section-justice" style="display:none;">
+                    <div class="rules-section-title"><i class="fas fa-gavel"></i> قوانين وزارة العدل</div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-user-tie"></i></div>
+                        <div class="rule-text">
+                            <h4>المحامي والموكل</h4>
+                            <p>يسمح للمحامي التحدث مع موكله لمدة 5 إلى 10 دقائق فقط. يجب تفتيش المحامي قبل وبعد الخروج من عند موكله داخل قسم الشرطة.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-id-badge"></i></div>
+                        <div class="rule-text">
+                            <h4>رخصة المحاماة</h4>
+                            <p>يمنع بيع او اعطاء او استخدام رخصة المحاماة لغير اصحابها منعاً باتاً ومن يخالف ذلك يحاسب بالفصل الفوري.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-gavel"></i></div>
+                        <div class="rule-text">
+                            <h4>القاضي والمحامي</h4>
+                            <p>لا يحق للمحامي الخاص بأن يصبح قاضياً في محكمة لوس سانتوس للعدل الدولي.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-mask"></i></div>
+                        <div class="rule-text">
+                            <h4>الأعمال الإجرامية للمحامي</h4>
+                            <p>يمنع على المحامي ارتكاب أي عمل اجرامي. في حال ثبت على المحامي أي عمل اجرامي يتم محاسبته من قبل مسؤول المحامين حسب قانون العقوبات.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-badge"></i></div>
+                        <div class="rule-text">
+                            <h4>شارة النيابة العامة</h4>
+                            <p>تهدف الشارة إلى التعريفات بمن يعمل في النيابة العامة في الميدان عند الانتقال والمعاينة لمسرح الجريمة وعند التفتيش والرقابة على السجون ويمنع استخدامها لغير اصحابها ومن يخالف ذلك يعاقب بموجب قانون العقوبات.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- قوانين الشرطة -->
+                <div class="rules-section" id="section-police" style="display:none;">
+                    <div class="rules-section-title"><i class="fas fa-shield"></i> قوانين الشرطة</div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-building-shield"></i></div>
+                        <div class="rule-text">
+                            <h4>المداهمة</h4>
+                            <p>يمنع مداهمة اي شخص الا بطلب من الظباط فما فوق او امر من المحكمة.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-gavel"></i></div>
+                        <div class="rule-text">
+                            <h4>إصدار القوانين</h4>
+                            <p>لا يحق لوزارة الشرطة اصدار اي قانون ضد مواطن سواء في الديسكورد او في السيرفر.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-gun"></i></div>
+                        <div class="rule-text">
+                            <h4>سحب السلاح</h4>
+                            <p>يجب ان لا يسحب العسكري سلاحه إلا إذا قام المجرم بذلك أولاً. يجب على العسكري استخدام نفس فئة الأسلحة التي يستخدمها المجرم (خفيفة او ثقيلة)، إلا اذا كان هناك مداهمة لمقر العصابة أو المركز.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-knife"></i></div>
+                        <div class="rule-text">
+                            <h4>الأسلحة البيضاء</h4>
+                            <p>يُحث جميع العساكر والأفراد على عدم استخدام الأسلحة النارية في حال استخدم المجرم سلاحًا أبيض، باستثناء حالة مهاجمة العسكري من المجرم.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-handcuffs"></i></div>
+                        <div class="rule-text">
+                            <h4>التعامل الواقعي</h4>
+                            <p>يجب التعامل بكامل الواقعية وفي حال حدوث تفاوت في التعامل بسوء، سواء أثناء التفاوض مع المجرم أو التعامل مع مسعف أو مواطن.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                        <div class="rule-text">
+                            <h4>القوة الزائدة</h4>
+                            <p>يمنع استخدام القوة الزائدة أو غير الضرورية من قبل رجال الأمن، يستخدم رجال الامن القوة اللازمة فقط للتعامل مع الاعتقالات والمقاومة.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-bullseye"></i></div>
+                        <div class="rule-text">
+                            <h4>استخدام الأسلحة بحكمة</h4>
+                            <p>يجب ان لا تُستخدم الاسلحة بطريقة غير حكيمة أو تتنافى مع سياسة الدولة، ويتم التعامل معها بحذر وفقًا للسياسات المحددة.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-list-ol"></i></div>
+                        <div class="rule-text">
+                            <h4>توجيه التهم</h4>
+                            <p>يجب عند القبض على المجرم، توجيه التهم الأساسية فقط دون إضافة أي تهمة أخرى. مثال: في حالة سرقة مجوهرات وخطف مواطن وهروب، سيتم توجيه تهمة السرقة فقط. وفي حال اطلاق النار او إهانة عسكري يتم إضافتها لسرقة البنك. يطبق ذلك على جميع السرقات.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- قوانين الإجرام -->
+                <div class="rules-section" id="section-crime" style="display:none;">
+                    <div class="rules-section-title"><i class="fas fa-mask"></i> قوانين الإجرام</div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-person-military-pointing"></i></div>
+                        <div class="rule-text">
+                            <h4>مضايقة العسكر</h4>
+                            <p>ممنوع مضايقة العسكر أو التدخل في عملهم أو محاولة الترصد عليهم.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-door-open"></i></div>
+                        <div class="rule-text">
+                            <h4>الخروج من المدينة</h4>
+                            <p>ممنوع الخروج من المدينة او التحلل الى بعد 10 دقيقة من الانتهاء من السيناريو.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-angry"></i></div>
+                        <div class="rule-text">
+                            <h4>العداوة</h4>
+                            <p>يمنع العداوات التافهة مثل الشجار اللفظي أو الجسدي او بعد صدمك بمركبة. بل توجه الى الشرطة وارفع شكوى أو بلغ عن الحدث.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-handcuffs-circle-exclamation"></i></div>
+                        <div class="rule-text">
+                            <h4>الاستسلام</h4>
+                            <p>يجب الاستسلام الكامل إذا تعرضت لتهديد بأي سلاح كان، في حال حدوث مخالفة في السيناريو يجب استكمال السيناريو حتى النهاية.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-people-group"></i></div>
+                        <div class="rule-text">
+                            <h4>عدد المشاركين</h4>
+                            <p>النشاط الاجرامي يقتصر على 5 اشخاص فقط (يشمل التدخل الخارجي ضد العسكر).</p>
+                        </div>
+                    </div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-person-walking"></i></div>
+                        <div class="rule-text">
+                            <h4>الخطف</h4>
+                            <p>يمنع الخطف في مكان عام او غيرها من الاماكن التي بها مواطنين بل يجب عليك استدراج الشخص الى مكان خالي وبعدها تستطيع خطف الشخص. يمنع اخذ رهينة لك معرفة معه، يجب ان لا تكون اي معرفة بينك وبين الرهينة.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-mound"></i></div>
+                        <div class="rule-text">
+                            <h4>أماكن السرقة</h4>
+                            <p>يسمح لك بالسرقة بعد التهديد فقط في الاماكن المشبوهة كمناطق بيع المخدرات او الجزيرة وغيرها.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-truck-medical"></i></div>
+                        <div class="rule-text">
+                            <h4>نقل المصابين</h4>
+                            <p>يمنع نقل العسكر أو المجرمين للمستشفى بعد انتهاء السيناريو الا اذا كانوا جزءًا من عصابتك او مجموعتك.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-share-nodes"></i></div>
+                        <div class="rule-text">
+                            <h4>مشاركة المعلومات</h4>
+                            <p>يمنع مشاركة أي معلومة اجرامية مع الغرباء إلا بعد مرور أسبوع على معرفتك بهم.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-person-circle-plus"></i></div>
+                        <div class="rule-text">
+                            <h4>زيادة العدد للعساكر</h4>
+                            <p>يحق للعساكر زيادة شخص واحد لكل سرقة عن العدد المطلوب وذلك لاستخراج الرهائن فقط ولا يحق لهم التدخل في الحالة.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-robbery"></i></div>
+                        <div class="rule-text">
+                            <h4>السرقة من العسكري</h4>
+                            <p>السرقة مسموحة للمواطن من العسكري في حالات معينة: إذا كان في سيناريو سرقة البنوك بشكل عام وما فوق، إذا كان هناك عداوة سابقة مع عسكري، في حال مداهمة العساكر مكان حارة العصابة.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- قوانين العصابات -->
+                <div class="rules-section" id="section-gangs" style="display:none;">
+                    <div class="rules-section-title"><i class="fas fa-flag"></i> قوانين العصابات</div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fab fa-discord"></i></div>
+                        <div class="rule-text">
+                            <h4>ديسكورد العصابات</h4>
+                            <p>ممنوع الوجود في أي ديسكورد للعصابات غير الرسمي للمدينة، وإذا تم رصدك في ديسكورد آخر، سيتم محاسبتك.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-handshake-slash"></i></div>
+                        <div class="rule-text">
+                            <h4>إعلان العداوة</h4>
+                            <p>لا يمكن إعلان العداوة أو الحروب إلا بموافقة قادة العصابات.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-city"></i></div>
+                        <div class="rule-text">
+                            <h4>الصدام في المناطق المأهولة</h4>
+                            <p>إذا حدث صدام بين عصابتين في منطقة مأهولة، يحق للشرطة بالتدخل مباشرة.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-crown"></i></div>
+                        <div class="rule-text">
+                            <h4>عداوة الخطف</h4>
+                            <p>لا تتكون عداوة بين العصابات بسبب خطف أحد أعضائها إلا اذا كان قائد العصابة او العصابة كانت ذو سلطة.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-check-double"></i></div>
+                        <div class="rule-text">
+                            <h4>الموافقة على الأحداث</h4>
+                            <p>يجب الموافقة الكاملة على اي حدث من مسؤول العصابة أو النائب فقط.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-scale-balanced"></i></div>
+                        <div class="rule-text">
+                            <h4>تجاوز القوانين</h4>
+                            <p>في حال قام أحد أفراد العصابة بتجاوز قوانين العصابة، سيتم اتخاذ الاجراءات اللازمة مع العصابة.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-user-plus"></i></div>
+                        <div class="rule-text">
+                            <h4>جذب الأعضاء</h4>
+                            <p>يُمنع جذب أعضاء العصابة عشوائياً، ويجب وجود ثقة مبنية داخل سياق اللعب.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-user-tie"></i></div>
+                        <div class="rule-text">
+                            <h4>مسؤولية القائد</h4>
+                            <p>قائد العصابة هو المسؤول أمام الإدارة عن انتهاك القوانين داخل العصابة.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-triangle-exclamation"></i></div>
+                        <div class="rule-text">
+                            <h4>التحذيرات والعقوبات</h4>
+                            <p>تُعطى العصابة تحذيرًا أو أكثر عند مخالفة القوانين، وعند تكرار المخالفات قد يتم سحب العصابة.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card reveal">
+                        <div class="rule-icon"><i class="fas fa-camera"></i></div>
+                        <div class="rule-text">
+                            <h4>أسباب العداوة</h4>
+                            <p>يجب أن تكون العداوة بين العصابات لأسباب مقنعة ويجب أن تكون مدعمة بالأدلة (تصوير كامل).</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== Purchase Modal ==================== -->
+    <div class="modal-overlay" id="purchaseModal">
+        <div class="modal">
+            <i class="fas fa-check-circle"></i>
+            <h3 id="modalProductName">تم الطلب بنجاح!</h3>
+            <p id="modalProductPrice">سيتم تحويلك إلى بوابة الدفع.</p>
+            <button class="modal-close" id="modalCloseBtn">حسناً</button>
+        </div>
+    </div>
+
+    <!-- ==================== Footer ==================== -->
+    <footer>
+        <a href="/" class="footer-logo">
+  <img src="https://i.postimg.cc/52QYqb0G/Chat-GPT-Image-15-mayw-2026-03-46-49-m.png" alt="HarD City Logo">
+</a>
+        <div class="footer-links">
+            <a href="#" data-page="home">الرئيسية</a>
+            <a href="#" data-page="store">المنتجات</a>
+            <a href="#" data-page="rules">قوانين المدينة</a>
+            <a href="https://discord.gg/ZM6y8ZAakF" target="_blank">ديسكورد</a>
+        </div>
+        <div class="footer-social">
+            <a href="https://discord.gg/ZM6y8ZAakF" target="_blank"><i class="fab fa-discord"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+        </div>
+        <p class="footer-copy">© 2026 هارد سيتي. جميع الحقوق محفوظة. تطوير WinkyQX</p>
+    </footer>
+
+    <script>
+        (function() {
+            const loadingScreen = document.getElementById('loadingScreen');
+            window.addEventListener('load', () => {
+                setTimeout(() => { loadingScreen.classList.add('hidden'); }, 2000);
+            });
+            setTimeout(() => {
+                if (!loadingScreen.classList.contains('hidden')) loadingScreen.classList.add('hidden');
+            }, 2500);
+
+            const canvas = document.getElementById('particleCanvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            const particleCount = 70;
+
+            function resizeCanvas() { canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight; }
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            class Particle {
+                constructor() { this.reset(); }
+                reset() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 2 + 0.5;
+                    this.speedX = (Math.random() - 0.5) * 0.4;
+                    this.speedY = (Math.random() - 0.5) * 0.4;
+                    this.opacity = Math.random() * 0.5 + 0.2;
+                    this.twinkleSpeed = Math.random() * 0.015 + 0.005;
+                    this.twinklePhase = Math.random() * Math.PI * 2;
+                }
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    this.twinklePhase += this.twinkleSpeed;
+                    if (this.x < -10) this.x = canvas.width + 10;
+                    if (this.x > canvas.width + 10) this.x = -10;
+                    if (this.y < -10) this.y = canvas.height + 10;
+                    if (this.y > canvas.height + 10) this.y = -10;
+                }
+                draw() {
+                    const twinkle = Math.sin(this.twinklePhase) * 0.3 + 0.7;
+                    const alpha = this.opacity * twinkle;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(112,145,207,${alpha})`;
+                    ctx.fill();
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size * 3, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(30,71,154,${alpha * 0.2})`;
+                    ctx.fill();
+                }
+            }
+            for (let i = 0; i < particleCount; i++) particles.push(new Particle());
+
+            function animateParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => { p.update();
+                    p.draw(); });
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 120) {
+                            ctx.beginPath();
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.strokeStyle = `rgba(112,145,207,${0.06 * (1 - dist / 120)})`;
+                            ctx.lineWidth = 0.5;
+                            ctx.stroke();
+                        }
+                    }
+                }
+                requestAnimationFrame(animateParticles);
+            }
+            animateParticles();
+
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                navbar.classList.toggle('scrolled', window.scrollY > 50);
+            });
+
+            const navLinks = document.getElementById('navLinks');
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            mobileMenuBtn.addEventListener('click', () => {
+                navLinks.classList.toggle('open');
+                mobileMenuBtn.querySelector('i').className = navLinks.classList.contains('open') ?
+                    'fas fa-times' : 'fas fa-bars';
+            });
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('open');
+                    mobileMenuBtn.querySelector('i').className = 'fas fa-bars';
+                });
+            });
+
+            const pageSections = document.querySelectorAll('.page-section');
+            const navLinksAll = document.querySelectorAll('[data-page]');
+
+            function navigateToPage(pageName) {
+                pageSections.forEach(s => s.classList.remove('active'));
+                const target = document.getElementById('page-' + pageName);
+                if (target) target.classList.add('active');
+                navLinks.querySelectorAll('a[data-page]').forEach(a => {
+                    a.classList.remove('active');
+                    if (a.getAttribute('data-page') === pageName) a.classList.add('active');
+                });
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                setTimeout(refreshRevealElements, 100);
+            }
+            navLinksAll.forEach(el => {
+                el.addEventListener('click', function(e) {
+                    const page = this.getAttribute('data-page');
+                    if (page && (page === 'home' || page === 'store' || page === 'rules')) {
+                        e.preventDefault();
+                        navigateToPage(page);
+                    }
+                });
+            });
+
+            const statNumbers = document.querySelectorAll('.stat-number[data-target]');
+            let statsAnimated = false;
+
+            function animateStats() {
+                if (statsAnimated) return;
+                const statsSection = document.querySelector('.stats-section');
+                if (!statsSection) return;
+                const rect = statsSection.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 100 && rect.bottom > 0) {
+                    statsAnimated = true;
+                    statNumbers.forEach(el => {
+                        const target = parseInt(el.getAttribute('data-target'));
+                        const duration = 2000;
+                        const startTime = performance.now();
+                        const startVal = 0;
+
+                        function update(currentTime) {
+                            const elapsed = currentTime - startTime;
+                            const progress = Math.min(elapsed / duration, 1);
+                            const eased = 1 - Math.pow(1 - progress, 3);
+                            const current = Math.floor(startVal + (target - startVal) * eased);
+                            el.textContent = current.toLocaleString();
+                            if (progress < 1) requestAnimationFrame(update);
+                            else el.textContent = target.toLocaleString();
+                        }
+                        requestAnimationFrame(update);
+                    });
+                }
+            }
+            window.addEventListener('scroll', animateStats);
+            setTimeout(animateStats, 500);
+
+            function refreshRevealElements() {
+                document.querySelectorAll('.reveal').forEach(el => el.classList.remove('visible'));
+                checkReveal();
+            }
+
+            function checkReveal() {
+                document.querySelectorAll('.reveal').forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight - 60 && rect.bottom > 0) el.classList.add('visible');
+                });
+            }
+            window.addEventListener('scroll', checkReveal);
+            window.addEventListener('resize', checkReveal);
+            setTimeout(checkReveal, 300);
+
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const productCards = document.querySelectorAll('.product-card');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    const filter = this.getAttribute('data-filter');
+                    productCards.forEach(card => {
+                        const category = card.getAttribute('data-category');
+                        if (filter === 'all' || category === filter) {
+                            card.style.display = '';
+                            card.classList.remove('visible');
+                            setTimeout(() => card.classList.add('visible'), 50);
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            const purchaseModal = document.getElementById('purchaseModal');
+            const modalProductName = document.getElementById('modalProductName');
+            const modalProductPrice = document.getElementById('modalProductPrice');
+            const modalCloseBtn = document.getElementById('modalCloseBtn');
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('.product-buy')) {
+                    const btn = e.target.closest('.product-buy');
+                    modalProductName.textContent = 'تم اختيار: ' + btn.getAttribute('data-product');
+                    modalProductPrice.textContent = 'السعر: ' + btn.getAttribute('data-price') +
+                        ' | جاري التحويل لبوابة الدفع...';
+                    purchaseModal.classList.add('show');
+                }
+            });
+            modalCloseBtn.addEventListener('click', () => purchaseModal.classList.remove('show'));
+            purchaseModal.addEventListener('click', function(e) {
+                if (e.target === purchaseModal) purchaseModal.classList.remove('show');
+            });
+
+            // Rules Sidebar Navigation
+            const sidebarLinks = document.querySelectorAll('.sidebar-link');
+            const rulesSections = document.querySelectorAll('.rules-section');
+            sidebarLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    const section = this.getAttribute('data-section');
+                    sidebarLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                    rulesSections.forEach(sec => { sec.style.display = 'none'; });
+                    const targetSec = document.getElementById('section-' + section);
+                    if (targetSec) {
+                        targetSec.style.display = '';
+                        setTimeout(() => {
+                            targetSec.querySelectorAll('.reveal').forEach(el => {
+                                el.classList.remove('visible');
+                                setTimeout(() => el.classList.add('visible'), 50);
+                            });
+                        }, 100);
+                    }
+                });
+            });
+
+            // Initial rules section
+            const activeSidebar = document.querySelector('.sidebar-link.active');
+            if (activeSidebar) {
+                const activeSection = activeSidebar.getAttribute('data-section');
+                rulesSections.forEach(sec => {
+                    if (sec.id !== 'section-' + activeSection) sec.style.display = 'none';
+                });
+            }
+
+            navigateToPage('home');
+            setTimeout(() => { statsAnimated = false;
+                animateStats(); }, 600);
+
+            console.log('%c🚀 Hard City RP %cWebsite Ready',
+                'color:#fff;font-size:1.2rem;font-weight:bold;background:#1E479A;padding:8px 16px;border-radius:20px;',
+                'color:#7091CF;');
+            console.log('%cDeveloped with ❤️ | FiveM Premium Gaming', 'color:#a0b4d8;font-style:italic;');
+        })();
+    </script>
+</body>
+</html>
